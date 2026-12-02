@@ -1,0 +1,33 @@
+{
+  "id": "./",
+  "name": "Oracle 19c Multitenant TDE — Exadata Lab",
+  "short_name": "19c TDE Lab",
+  "description": "Oracle 19c Multitenant (CDB/PDB) TDE on Exadata RAC, Physical Standby (Data Guard) & Oracle Key Vault offline study lab.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090d16",
+  "theme_color": "#0e1422",
+  "categories": ["education", "developer", "utilities"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

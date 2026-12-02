@@ -150,6 +150,8 @@
     document.documentElement.setAttribute("data-theme", state.theme);
     const lbl = $("#themeToggleLabel");
     if (lbl) lbl.textContent = state.theme === "dark" ? "Light Mode" : "Dark Mode";
+    const metaTheme = $('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", state.theme === "dark" ? "#0e1422" : "#ffffff");
     saveState();
   }
 
@@ -1449,6 +1451,46 @@
       }
     }
   });
+
+  // PWA registration (only over HTTPS or localhost, preserving file:// offline mode)
+  let deferredInstallPrompt = null;
+  const installBtn = $("#installAppBtn");
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (installBtn) installBtn.classList.remove("hidden");
+  });
+
+  if (installBtn) {
+    installBtn.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      try {
+        await deferredInstallPrompt.userChoice;
+      } catch (_err) {
+        // Ignore prompt cancellation errors
+      }
+      deferredInstallPrompt = null;
+      installBtn.classList.add("hidden");
+    });
+  }
+
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    if (installBtn) installBtn.classList.add("hidden");
+  });
+
+  if (
+    "serviceWorker" in navigator &&
+    (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")
+  ) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {
+        // Non-blocking fallback
+      });
+    });
+  }
 
   // Initialize app
   applyTheme(state.theme);
