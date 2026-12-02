@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oracle 19c Multitenant TDE // Exadata Interview &amp; Operations Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Module Navigation">
+      <div class="sidebar-header">
+        <div class="brand-row">
+          <div class="brand-badge">CDB</div>
+          <div>
+            <div class="brand-title">Exadata 19c CDB/PDB TDE</div>
+            <div class="brand-sub">Tier-1 Banking Interview &amp; Ops Lab</div>
+          </div>
+        </div>
+        <div class="env-pill">
+          <strong>Target Stack:</strong> Oracle 19c Multitenant (CDB/PDB)<br>
+          Exadata RAC (ASM/ACFS) · United Mode · Data Guard · OKV
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <div class="nav-section-label">Core Study Modules</div>
+
+        <button class="nav-btn active" data-module="architecture" type="button">
+          <span class="nav-btn-main">
+            <span class="nav-btn-title">01 // Architecture Walkthrough</span>
+            <span class="nav-btn-desc">5 Stages · United vs Isolated · SQL</span>
+          </span>
+          <span class="nav-count">5</span>
+        </button>
+
+        <button class="nav-btn" data-module="interview" type="button">
+          <span class="nav-btn-main">
+            <span class="nav-btn-title">02 // UBS-Level Interview Sim</span>
+            <span class="nav-btn-desc">34 Q&amp;A · Timers · Red Flags · Follow-Ups</span>
+          </span>
+          <span class="nav-count" id="navCountInterview">0/34</span>
+        </button>
+
+        <button class="nav-btn" data-module="incidents" type="button">
+          <span class="nav-btn-main">
+            <span class="nav-btn-title">03 // ORA-283xx Incident Lab</span>
+            <span class="nav-btn-desc">8 Outages · CON_ID Diag · Quiz</span>
+          </span>
+          <span class="nav-count" id="navCountLabs">0/8</span>
+        </button>
+
+        <button class="nav-btn" data-module="flashcards" type="button">
+          <span class="nav-btn-main">
+            <span class="nav-btn-title">04 // Flashcards &amp; Cheat Sheet</span>
+            <span class="nav-btn-desc">28 Cards · CDB/PDB SQL · 5 Runbooks</span>
+          </span>
+          <span class="nav-count" id="navCountCards">0/28</span>
+        </button>
+
+        <div class="nav-section-label">Operational Runbooks</div>
+        <a class="nav-btn" href="runbooks/01_rac_asm_acfs_tde_setup.md" target="_blank" rel="noopener">
+          <span class="nav-btn-main">
+            <span class="nav-btn-title">01_rac_asm_acfs_tde_setup.md</span>
+            <span class="nav-btn-desc">United Mode · WALLET_ROOT · RAC</span>
+          </span>
+          <span class="nav-count">.md</span>
+        </a>
+        <a class="nav-btn" href="runbooks/02_dataguard_tde_operations.md" target="_blank" rel="noopener">
+          <span class="nav-btn-main">
+            <span class="nav-btn-title">02_dataguard_tde_operations.md</span>
+            <span class="nav-btn-desc">CDB/PDB Sync · Rekey · ORA-28374</span>
+          </span>
+          <span class="nav-count">.md</span>
+        </a>
+        <a class="nav-btn" href="runbooks/03_okv_integration_migration.md" target="_blank" rel="noopener">
+          <span class="nav-btn-main">
+            <span class="nav-btn-title">03_okv_integration_migration.md</span>
+            <span class="nav-btn-desc">okvutil · OKV|FILE · CONTAINER=ALL</span>
+          </span>
+          <span class="nav-count">.md</span>
+        </a>
+        <a class="nav-btn" href="runbooks/04_exadata_online_encryption_internals.md" target="_blank" rel="noopener">
+          <span class="nav-btn-main">
+            <span class="nav-btn-title">04_exadata_online_encryption.md</span>
+            <span class="nav-btn-desc">PDB Online Enc · Smart Scan · HCC</span>
+          </span>
+          <span class="nav-count">.md</span>
+        </a>
+        <a class="nav-btn" href="runbooks/05_multitenant_pdb_lifecycle_tde.md" target="_blank" rel="noopener">
+          <span class="nav-btn-main">
+            <span class="nav-btn-title">05_multitenant_pdb_lifecycle.md</span>
+            <span class="nav-btn-desc">Unplug/Plug · Clone · Isolate/Unite</span>
+          </span>
+          <span class="nav-count">.md</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="readiness-header">
+          <span>Interview Readiness</span>
+          <span class="readiness-pct" id="readinessPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="readinessBar"></div>
+        </div>
+        <div class="readiness-sub">
+          <span id="readinessDetail">0 / 70 items mastered</span>
+          <button type="button" id="resetProgressBtn" class="btn btn-sm" title="Reset saved study progress">Reset</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="Toggle Navigation">☰</button>
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input
+              id="globalSearch"
+              class="search-input"
+              type="search"
+              placeholder="Filter current module (e.g. ORA-28374, CONTAINER = ALL, United Mode, OKV|FILE, EXPORT)..."
+              aria-label="Filter content"
+            >
+            <span class="search-kbd">/</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="themeToggleBtn" class="btn" type="button" title="Toggle Dark/Light Theme (Shortcut: T)">
+            <span id="themeToggleLabel">Light Mode</span>
+          </button>
+          <button id="printBtn" class="btn" type="button" title="Print current view">Print</button>
+          <button id="shortcutsBtn" class="btn" type="button" title="Keyboard shortcuts (Shortcut: ?)">? Keys</button>
+        </div>
+      </header>
+
+      <main id="mainContent" class="main-content" tabindex="-1">
+        <!-- Rendered dynamically by app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div id="shortcutsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="shortcutsModalTitle">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 id="shortcutsModalTitle" style="margin:0; font-size:16px;">Keyboard Shortcuts</h3>
+        <button id="closeShortcutsBtn" class="btn btn-sm" type="button">Esc</button>
+      </div>
+      <div class="shortcut-row"><span>Switch to Module 1 – 4</span><span><span class="kbd">Alt+1</span> .. <span class="kbd">Alt+4</span></span></div>
+      <div class="shortcut-row"><span>Focus Filter / Search Box</span><span class="kbd">/</span></div>
+      <div class="shortcut-row"><span>Toggle Dark / Light Theme</span><span class="kbd">T</span></div>
+      <div class="shortcut-row"><span>Flip Flashcard (Module 4)</span><span class="kbd">Space</span></div>
+      <div class="shortcut-row"><span>Mark Card: Weak / Review / Mastered (Module 4)</span><span><span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span></span></div>
+      <div class="shortcut-row"><span>Previous / Next Flashcard (Module 4)</span><span><span class="kbd">←</span> <span class="kbd">→</span></span></div>
+      <div class="shortcut-row"><span>Open / Close Shortcuts Help</span><span><span class="kbd">?</span> / <span class="kbd">Esc</span></span></div>
+    </div>
+  </div>
+
+  <!-- Standard non-module scripts to guarantee file:// compatibility without CORS errors -->
+  <script src="data/tde_curriculum.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
